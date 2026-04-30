@@ -1,0 +1,139 @@
+[
+  {
+    "id": "root",
+    "component": "Card",
+    "child": "main-column"
+  },
+  {
+    "id": "main-column",
+    "component": "Column",
+    "children": [
+      "header",
+      "brand-picker",
+      "market-picker",
+      "audience-picker",
+      "thoughts-input",
+      "go-button",
+      "result-text"
+    ],
+    "align": "stretch",
+    "justify": "start"
+  },
+  {
+    "id": "header",
+    "component": "Text",
+    "text": "Innovation Agent Kickoff",
+    "variant": "h3"
+  },
+  {
+    "id": "brand-picker",
+    "component": "ChoicePicker",
+    "label": "Select Brand",
+    "value": {
+      "path": "/brand"
+    },
+    "options": [
+      {
+        "label": "Skittles",
+        "value": "skittles"
+      },
+      {
+        "label": "M&Ms",
+        "value": "mms"
+      },
+      {
+        "label": "Snickers",
+        "value": "snickers"
+      }
+    ],
+    "variant": "mutuallyExclusive",
+    "displayStyle": "chips"
+  },
+  {
+    "id": "market-picker",
+    "component": "ChoicePicker",
+    "label": "Select Market",
+    "value": {
+      "path": "/market"
+    },
+    "options": [
+      {
+        "label": "US",
+        "value": "us"
+      },
+      {
+        "label": "UK",
+        "value": "uk"
+      }
+    ],
+    "variant": "mutuallyExclusive",
+    "displayStyle": "chips"
+  },
+  {
+    "id": "audience-picker",
+    "component": "ChoicePicker",
+    "label": "Select Target Audience",
+    "value": {
+      "path": "/audience"
+    },
+    "options": [
+      {
+        "label": "GenZ",
+        "value": "genz"
+      },
+      {
+        "label": "Millennials",
+        "value": "millennials"
+      }
+    ],
+    "variant": "mutuallyExclusive",
+    "displayStyle": "chips"
+  },
+  {
+    "id": "thoughts-input",
+    "component": "TextField",
+    "label": "Add specific thoughts",
+    "value": {
+      "path": "/thoughts"
+    },
+    "variant": "longText"
+  },
+  {
+    "id": "go-button-text",
+    "component": "Text",
+    "text": "Go"
+  },
+  {
+    "id": "go-button",
+    "component": "Button",
+    "child": "go-button-text",
+    "action": {
+      "event": {
+        "name": "activateAgent",
+        "context": {
+          "brand": {
+            "path": "/brand"
+          },
+          "market": {
+            "path": "/market"
+          },
+          "audience": {
+            "path": "/audience"
+          },
+          "thoughts": {
+            "path": "/thoughts"
+          }
+        }
+      }
+    },
+    "variant": "primary"
+  },
+  {
+    "id": "result-text",
+    "component": "Text",
+    "text": {
+      "path": "/result"
+    },
+    "variant": "body"
+  }
+]
